@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Vinci un campione!</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent; /* SFONDO TRASPARENTE */
+  font-family: 'Orbitron', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: white;
+  overflow: hidden;
+}
+
+/* VIDEO */
+#slotVideo {
+  position: relative;
+  width: 320px; /* stessa larghezza della slot */
+  max-width: 90%;
+  margin-bottom: 5px; /* piccolo distacco dal titolo */
+  mix-blend-mode: screen; /* simula trasparenza */
+  pointer-events: none; /* non cliccabile */
+  border: none;
+}
+
+/* TITOLO CASINÒ STILE CIRCUS NEON INGRANDITO */
+h1.title {
+  font-family: 'Rye', serif;
+  position: relative;
+  font-size: 2em;           /* molto più grande */
+  padding: 10px 20px;       /* più spazio intorno al testo */
+  border-radius: 16px;
+  background: transparent;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 3px;
+  text-shadow: 0 0 6px #00ffff, 0 0 12px #00ff99, 0 0 18px #ff00ff;
+  overflow: visible;
+  top: -60px;               /* spostamento verso l'alto */
+  margin: 0;
+  width: 90%;
+  box-sizing: border-box;
+}
+
+h1.title::before {
+  content: "";
+  position: absolute;
+  top: -6px; left: -6px; right: -6px; bottom: -6px; /* cornice LED più grande */
+  border-radius: 20px;
+  background: repeating-radial-gradient(circle,
+      #ff0000 0px,#ff0000 3px,transparent 4px,transparent 6px,
+      #00ff00 6px,#00ff00 9px,transparent 10px,transparent 12px,
+      #00ffff 12px,#00ffff 15px,transparent 16px,transparent 18px,
+      #ff00ff 18px,#ff00ff 21px,transparent 22px,transparent 24px);
+  animation: ledCircle 2s linear infinite;
+  z-index: -1;
+}
+
+@keyframes ledCircle {
+  0% { filter: hue-rotate(0deg) brightness(1.3); }
+  100% { filter: hue-rotate(360deg) brightness(1.7); }
+}
+
+/* Animazioni LED */
+@keyframes ledCircle {
+  0% { filter: hue-rotate(0deg) brightness(1.2); }
+  100% { filter: hue-rotate(360deg) brightness(1.6); }
+}
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; text-shadow: 0 0 6px currentColor,0 0 12px currentColor,0 0 24px currentColor; }
+  20%, 22%, 24%, 55% { opacity: 0.6; text-shadow: 0 0 2px currentColor,0 0 6px currentColor,0 0 12px currentColor; }
+}
+
+/* SLOT + ELEMENTI ORIGINALI */
+.slot-container {
+  position: relative;
+  display: inline-block;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 0 25px #0ff inset, 0 0 50px #f0f;
+}
+.slot-container::before {
+  content: "";
+  position: absolute;
+  top: -10px; left: -10px; right: -10px; bottom: -10px;
+  border-radius: 25px;
+  background: repeating-radial-gradient(circle at 10px 10px,
+    #ff00ff 0px,#ff00ff 3px,transparent 4px,transparent 10px);
+  animation: ledPulse 2s infinite linear;
+  z-index: -1;
+}
+@keyframes ledPulse {
+  0% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(180deg) brightness(1.5); }
+  100% { filter: hue-rotate(360deg) brightness(1); }
+}
+.slot-box { display: flex; justify-content: center; gap: 12px; }
+.reel {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6em;
+  color: white;
+  text-shadow: 0 0 5px #fff;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), rgba(0,0,0,0.6));
+  box-shadow: inset 0 0 10px #fff,0 0 20px #0ff;
+}
+
+/* FORM */
+#formTeam { display:flex; flex-direction:column; align-items:center; margin-top:15px; gap:10px; }
+input[type="text"] {
+  padding:12px; font-size:1em; border-radius:6px; border:2px solid rgba(255,255,255,0.8);
+  text-align:center; width:200px; background:rgba(0,0,0,0.4); color:white;
+  box-shadow:0 0 10px #00ffff66;
+}
+button {
+  padding: 10px 25px;
+  font-size: 1em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(270deg,#ff005a,#ffb700,#00ffe0,#ff00ff,#00ff00);
+  background-size: 1000% 1000%;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 0 15px #fff,0 0 25px #0ff;
+  animation: btnGlow 3s linear infinite;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+button:hover { transform: scale(1.08); box-shadow: 0 0 25px #ff00ff,0 0 45px #0ff; }
+@keyframes btnGlow {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+#winMsg {
+  font-size:1.3em; font-weight:bold; text-align:center; margin-top:15px;
+  display:none; text-shadow:0 0 5px #FFD700,0 0 10px #FF4500,0 0 20px #0ff;
+  animation: winColor 2s infinite alternate;
+}
+@keyframes winColor { 0%{color:#FFD700;} 50%{color:#0ff;} 100%{color:#ff0;} }
+
+#loading { display:none; margin-top:5px; }
+#redeemBtn, #shareBtn {
+  margin-top:10px; padding:8px 15px; font-size:1em; border:none; border-radius:8px;
+  cursor:pointer;
+  background:linear-gradient(270deg,#ff005a,#ffb700,#00ffe0,#ff00ff,#00ff00);
+  background-size:1000% 1000%; color:white; font-weight:bold; display:none;
+  box-shadow:0 0 10px #fff,0 0 20px #0ff,0 0 30px #f0f;
+  animation: btnGlow 3s linear infinite;
+}
+</style>
+</head>
+<body>
+
+
+<!-- TITOLO CASINÒ STILE CIRCUS NEON -->
+<h1 class="title">CASINÒ</h1>
+
+<!-- SLOT MACHINE -->
+<div class="slot-container">
+  <div class="slot-box">
+    <div class="reel" id="r1">🍒</div>
+    <div class="reel" id="r2">⭐</div>
+    <div class="reel" id="r3">💎</div>
+  </div>
+</div>
+
+<form id="formTeam">
+  <input type="text" id="teamName" placeholder="Inserisci nome squadra" required>
+  <button type="submit">🎲 GIRA</button>
+</form>
+<div id="loading">⏳ Attendi...</div>
+<div id="winMsg"></div>
+<button id="redeemBtn">🏆 Riscatta</button>
+<button id="shareBtn">📲 Condividi su WhatsApp</button>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyEn5-V7gTzGzUxG8BAHho4oDL11gFIXY9YmcMTHn_Q9LnQIBSkkIAnWXoHpeAXTery/exec";
+const reels = [r1, r2, r3];
+const SYMBOLS = ["🍒","🍋","⭐","💎","🔔","7️⃣","🃏","BAR"];
+let ultimoVincitore = "";
+
+async function spinReels(duration = 2500) {
+  const spinIntervals = [80, 90, 100];
+  const stopTimes = [duration, duration + 400, duration + 800];
+  reels.forEach((reel, i) => {
+    const spin = setInterval(() => {
+      reel.textContent = SYMBOLS[Math.floor(Math.random()*SYMBOLS.length)];
+      reel.style.transform = `rotate(${Math.random()*20 - 10}deg) scale(${1 + Math.random()*0.1})`;
+      reel.style.background = `linear-gradient(45deg,hsl(${Math.random()*360},100%,60%),hsl(${Math.random()*360},100%,70%))`;
+    }, spinIntervals[i]);
+    setTimeout(() => clearInterval(spin), stopTimes[i]);
+  });
+  return new Promise(resolve => setTimeout(resolve, Math.max(...stopTimes)));
+}
+
+formTeam.addEventListener("submit", async e => {
+  e.preventDefault();
+  const team = teamName.value.trim();
+  if(!team) return;
+
+  loading.style.display = "block";
+  winMsg.style.display = "none";
+  redeemBtn.style.display = "none";
+  shareBtn.style.display = "none";
+  document.body.style.background = "#000";
+
+  try {
+    const resp = await fetch(`${API_URL}?team=${encodeURIComponent(team)}`);
+    const data = await resp.json();
+    loading.style.display = "none";
+
+    if (data.error || data.errore || data.esito === "BLOCCATO") {
+      winMsg.textContent = data.error || data.errore || "Hai già giocato oggi!";
+      winMsg.style.color = "#FF4500";
+      winMsg.style.display = "block";
+      return;
+    }
+
+    await spinReels();
+
+    reels[0].textContent = data.simboli[0];
+    reels[1].textContent = data.simboli[1];
+    reels[2].textContent = data.simboli[2];
+
+    if (data.esito && data.esito.toUpperCase() === "VINCITA") {
+      ultimoVincitore = data.vincitore || "misterioso";
+      winMsg.innerHTML = `🎉 HAI VINTO! Hai sbloccato il giocatore <b>${ultimoVincitore}</b>! 🎉`;
+      winMsg.style.display = "block";
+      redeemBtn.style.display = "inline-block";
+      document.body.style.background = "#000";
+    } else {
+      winMsg.textContent = "❌ Nessuna vincita, ritenta domani!";
+      winMsg.style.display = "block";
+      winMsg.style.color = "#FF4500";
+    }
+  } catch (err) {
+    loading.style.display = "none";
+    winMsg.textContent = "Errore di connessione";
+    winMsg.style.color = "#FF4500";
+    winMsg.style.display = "block";
+  }
+});
+
+redeemBtn.addEventListener("click", () => {
+  redeemBtn.style.display = "none";
+  shareBtn.style.display = "inline-block";
+});
+
+shareBtn.addEventListener("click", () => {
+  const msg = `🎁 Ho vinto alla SLOT DEI CAMPIONI! 🎰 Ho riscattato il giocatore ${ultimoVincitore}! Prova anche tu! ⚽`;
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
+});
+
+// === CONTROLLO PERIODI DI DISPONIBILITÀ + CONTA ALLA ROVESCIA ===
+const availabilityWindows = [
+  { start: new Date('2025-11-08T00:00:00'), end: new Date('2025-12-19T23:59:00') },
+  { start: new Date('2025-02-01T16:07:00'), end: new Date('2025-12-19T23:59:00') }
+];
+
+const hintEl = document.createElement('div');
+hintEl.className = 'hint';
+hintEl.style.marginTop = '10px';
+hintEl.style.textAlign = 'center';
+hintEl.style.fontSize = '0.9em';
+document.body.appendChild(hintEl);
+
+const spinButton = document.querySelector('#formTeam button');
+const teamNameInput = document.getElementById('teamName');
+let availabilityTimer = null;
+
+function checkAvailability() {
+  const now = new Date();
+  let active = false;
+  let nextStart = null;
+  let currentEnd = null;
+
+  for (const window of availabilityWindows) {
+    if (now >= window.start && now <= window.end) {
+      active = true;
+      currentEnd = window.end;
+      break;
+    } else if (now < window.start) {
+      if (!nextStart || window.start < nextStart) nextStart = window.start;
+    }
+  }
+
+  if (active) {
+    spinButton.disabled = false;
+    teamNameInput.disabled = false;
+    hintEl.style.color = "#0f0";
+    hintEl.textContent = '✅ Puoi giocare!';
+    updateCountdown(currentEnd);
+    clearInterval(availabilityTimer);
+    availabilityTimer = setInterval(() => updateCountdown(currentEnd), 1000);
+  } else {
+    spinButton.disabled = true;
+    teamNameInput.disabled = true;
+    clearInterval(availabilityTimer);
+    hintEl.style.color = "#ff5555";
+    if (nextStart) {
+      const startDateStr = nextStart.toLocaleDateString('it-IT');
+      const startTimeStr = `${nextStart.getHours().toString().padStart(2,'0')}:${nextStart.getMinutes().toString().padStart(2,'0')}`;
+      hintEl.textContent = `🔒 Disponibile dal ${startDateStr} ore ${startTimeStr}`;
+    } else {
+      hintEl.textContent = `🔒 Non disponibile al momento.`;
+    }
+  }
+  return active;
+}
+
+function updateCountdown(endDate) {
+  const now = new Date();
+  let diff = endDate - now;
+  if (diff <= 0) {
+    checkAvailability();
+    return;
+  }
+
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  // Mostra solo valori positivi
+  const hoursStr = hours > 0 ? `${hours}h ` : '';
+  const minutesStr = minutes > 0 ? `${minutes}m ` : '';
+  const secondsStr = seconds > 0 ? `${seconds}s` : '';
+
+  const endStr = `${endDate.toLocaleDateString('it-IT')} ore ${endDate.getHours().toString().padStart(2,'0')}:${endDate.getMinutes().toString().padStart(2,'0')}`;
+  hintEl.textContent = `🕒 Attiva fino al ${endStr} — mancano ${hoursStr}${minutesStr}${secondsStr}`;
+}
+
+window.addEventListener('DOMContentLoaded', checkAvailability);
+setInterval(checkAvailability, 60000);
+</script>
+</body>
+</html>
